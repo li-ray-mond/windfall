@@ -4,7 +4,7 @@ Windfall watches airfare to your dream destinations and tells you when a fare dr
 
 You list the places you want to go, the date ranges you have open, and what you'd pay for the flight. A background job checks flight prices on a schedule and notifies you when a fare clears your target for a destination that fits one of your windows. Hotels (and later, activities) are looked up on demand for a specific deal instead of being scanned continuously, because airfare is the volatile, hard-to-time part of a trip's cost.
 
-> **Status:** Phase 1 is in progress. You can create an account, confirm it by email, log in and out, and reset a forgotten password; the dashboard behind it is still a placeholder. The roadmap below lists what comes next.
+> **Status:** Phase 1 is complete. You can create an account, confirm it by email, log in and out, and reset a forgotten password, and crashes are reported to Sentry. The dashboard is still a placeholder. The roadmap below lists what comes next.
 
 ## Architecture
 
@@ -66,9 +66,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Then open http://localhost:3000. You need a Supabase project for the app to
-start; `npm run dev` stops with a message naming any variable you have not
-filled in.
+Then open http://localhost:3000. You need a Supabase project and a Sentry
+project for the app to start; `npm run dev` stops with a message naming any
+variable you have not filled in.
 
 ## Authentication
 
@@ -94,6 +94,18 @@ URL**, a **Redirect URLs** allowlist covering local development and Vercel
 preview deployments, and the confirmation and reset email templates pointed
 at `/auth/confirm`.
 
+## Error monitoring
+
+Crashes are reported to Sentry from the server
+([src/instrumentation.ts](src/instrumentation.ts)), the browser
+([src/instrumentation-client.ts](src/instrumentation-client.ts)), and the page
+shown when nothing else could handle a crash
+([src/app/global-error.tsx](src/app/global-error.tsx)).
+
+[src/lib/crash-reports.ts](src/lib/crash-reports.ts) keeps submitted forms,
+cookies, and IP addresses out of those reports. Sentry collects them by
+default, so a crash while logging in would otherwise include the password.
+
 ## Database
 
 Schema changes are versioned as SQL migration files in `supabase/migrations/`
@@ -111,7 +123,7 @@ The variables are split in two so that a secret cannot end up in code users down
 - [src/env/client.ts](src/env/client.ts) holds the `NEXT_PUBLIC_` variables, which are compiled into the browser bundle by design. A test fails if anything else is added to it.
 - [src/env/server.ts](src/env/server.ts) holds everything the server may read, including secrets. `next.config.ts` imports it, which is what makes the check run at startup.
 
-Phase 1 adds `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Each later phase adds the ones it uses.
+Phase 1 adds `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SENTRY_DSN`, and the optional `SENTRY_AUTH_TOKEN`. Each later phase adds the ones it uses.
 
 ## Scripts and tests
 
