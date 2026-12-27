@@ -4,9 +4,9 @@
  * The server actions behind the sign-in forms.
  *
  * These run on the server, which makes the validation here the one that
- * counts. The browser checks the same rules first, but only so mistakes
- * show up instantly; a form submission can be crafted by hand, so the
- * server can never rely on the browser having checked anything.
+ * counts. The browser catches an empty box or a malformed email address
+ * before sending, but a form submission can be crafted by hand, so the
+ * server never relies on that.
  */
 
 import { headers } from "next/headers";
