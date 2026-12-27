@@ -10,7 +10,14 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import { serverEnv } from "./src/env/server";
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  experimental: {
+    // Next.js would otherwise add a note to AGENTS.md telling coding
+    // assistants to follow the upgrade reminders it prints. Upgrades to this
+    // project go through a pull request instead.
+    agentUpgrade: false,
+  },
+};
 
 // Sentry's wrapper uploads source maps during the build. Browsers download a
 // squashed copy of the code, and a source map is the key that turns a crash
