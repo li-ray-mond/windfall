@@ -1,11 +1,12 @@
 /**
  * Validation rules for the sign-in forms.
  *
- * These live apart from the pages and the server actions for two reasons.
- * The rules can be unit-tested on their own, and the same rule object is
- * used on both sides of the request: the browser checks before sending, so
- * mistakes are caught instantly, and the server checks again on arrival,
+ * These live apart from the pages and the server actions so they can be
+ * unit-tested on their own. The server runs them on every submission,
  * because anything a browser sends can be tampered with on the way.
+ *
+ * The checklist under the password boxes reads its minimum length from here
+ * too, so what it promises always matches what the server enforces.
  */
 
 import { z } from "zod";

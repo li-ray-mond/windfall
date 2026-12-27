@@ -14,6 +14,7 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_SUPABASE_URL: "https://placeholder.supabase.co",
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_placeholder",
+      NEXT_PUBLIC_SENTRY_DSN: "https://placeholder@o0.ingest.sentry.io/0",
     },
   },
 });

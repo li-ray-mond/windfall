@@ -26,6 +26,11 @@ const serverEnvSchema = clientEnvSchema.extend({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
+
+  // Lets the build upload source maps, so a crash names a real file and line
+  // instead of minified nonsense. Optional on purpose: without it the build
+  // still succeeds and simply skips the upload, which is why CI needs none.
+  SENTRY_AUTH_TOKEN: z.string().optional(),
 });
 
 /** The validated server environment. Import this instead of reading `process.env`. */

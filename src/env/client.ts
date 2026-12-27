@@ -27,6 +27,10 @@ export const clientEnvSchema = z.object({
   // Supabase's browser key. It is public by design: Row Level Security,
   // added in Phase 2, is what keeps one user out of another user's rows.
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
+
+  // Where crash reports are sent. Public by design: it is only an address,
+  // and the browser has to be able to read it to report anything.
+  NEXT_PUBLIC_SENTRY_DSN: z.url(),
 });
 
 /** The validated browser-safe variables. Import this instead of reading `process.env`. */
@@ -34,4 +38,5 @@ export const clientEnv = parseEnv(clientEnvSchema, {
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
 });
